@@ -12,13 +12,13 @@ At this time, bolt-js 4.0 is still in release candidacy:
 
 - Support for node v14 and v16 have been officially dropped, as these node versions have been EOL'ed.
 - [`*MiddlewareArgs` interfaces, modeling middleware arguments for different _kinds_ of Slack event payloads processed by bolt apps, have been improved](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#middleware-argument-types).
-- For those using the `ExpressReceiver`, `express` has been upgraded from v4 to v5.
-- The Web API client, `@slack/web-api`, has been upgraded from v6 to v7.
-- The type `KnownKeys` has been removed.
-- The `SocketModeFunctions` class with a single static method instead now directly exports the single `defaultProcessEventErrorHandler` method from it.
-- Some of the built-in middleware functions like `ignoreSelf` and `directMention` have had their APIs changed to create a consistent middleware style.
-- The `AwsEvent` interface has changed.
-- Deprecated methods, modules and properties in v3 were removed.
+- For those using the `ExpressReceiver`, [`express` has been upgraded from v4 to v5](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#express-v5-upgrade).
+- [The Web API client, `@slack/web-api`, has been upgraded from v6 to v7](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#slackweb-api-v7-upgrade).
+- [The type `KnownKeys` has been removed](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#knownkeys-removed).
+- [The `SocketModeFunctions` class with a single static method instead now directly exports the single `defaultProcessEventErrorHandler` method from it](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#socketmodefunctions-class-disassembled).
+- [Some of the built-in middleware functions like `ignoreSelf` and `directMention` have had their APIs changed to create a consistent middleware style](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#built-in-middleware-changes).
+- [The `AwsEvent` interface has changed](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#awsevent-interface-changes).
+- [Deprecated methods, modules and properties in v3 were removed](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#removed-deprecations).
 
 ## Detailed migrations
 
