@@ -12,8 +12,9 @@ At this time, bolt-js 4.0 is still in release candidacy:
 
 - Support for node v14 and v16 have been officially dropped, as these node versions have been EOL'ed.
 - [`*MiddlewareArgs` interfaces, modeling middleware arguments for different _kinds_ of Slack event payloads processed by bolt apps, have been improved](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#middleware-argument-types).
-- For those using the `ExpressReceiver`, [`express` has been upgraded from v4 to v5](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#express-v5-upgrade).
 - [The Web API client, `@slack/web-api`, has been upgraded from v6 to v7](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#slackweb-api-v7-upgrade).
+- The Socket Mode handler package, `@slack/socket-mode`, has been upgrades from v1 to v2.
+- For those using the `ExpressReceiver`, [`express` has been upgraded from v4 to v5](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#express-v5-upgrade).
 - [The type `KnownKeys` has been removed](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#knownkeys-removed).
 - [The `SocketModeFunctions` class with a single static method instead now directly exports the single `defaultProcessEventErrorHandler` method from it](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#socketmodefunctions-class-disassembled).
 - [Some of the built-in middleware functions like `ignoreSelf` and `directMention` have had their APIs changed to create a consistent middleware style](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#built-in-middleware-changes).
@@ -42,13 +43,18 @@ type SomeMiddlewareArgs<EventType extends string = string> = {
 
 With the above, now when a message payload is wrapped in middleware arguments, it will contain an appropriate `message` property, whereas a non-message payload will be intersected with `unknown` - effectively a type "noop." No more e.g. `say: undefined` or `message: undefined` to deal with!
 
+### `@slack/web-api` v7 upgrade
+
+All bolt handlers are [provided a convenience `client` argument](https://tools.slack.dev/bolt-js/concepts/web-api). The bundled version of `@slack/web-api`, the package that powers this convenience `client`, has been upgraded from v6 to v7. More APIs! Better argument type safety! And a whole slew of other changes, too. Many of these changes won't affect JavaScript application builders, but if you are building a bolt app using TypeScript, you may see some compilation issues. Head over to [the `@slack/web-api` v6 -> v7 migration guide](https://github.com/slackapi/node-slack-sdk/wiki/Migration-Guide-for-web%E2%80%90api-v7) to get the details on what changed and how to migrate to v7.
+
+### `@slack/socket-mode` v2 upgrade
+
+While the breaking changes from this upgrade should be shielded from bolt-js users, if you are using [the `SocketModeReceiver` or setting `socketMode: true`](https://tools.slack.dev/bolt-js/concepts/socket-mode), and attach custom code to how the `SocketModeReceiver` operates, we suggest you read through [the `@slack/socket-mode` v1 -> v2 migration guide](https://github.com/slackapi/node-slack-sdk/wiki/Migration-Guide-for-socket%E2%80%90mode-2.0), just in case.
+
 ### `express` v5 upgrade
 
 For those building bolt-js apps using the `ExpressReceiver`, the packaged `express` version has been upgraded to v5. Best to check [the list of breaking changes in `express` v5](https://github.com/expressjs/express/blob/5.x/History.md#500--2024-09-10) and keep tabs on [express#5944](https://github.com/expressjs/express/issues/5944), which tracks the creation of an `express` v4 -> v5 migration guide.
 
-### `@slack/web-api` v7 upgrade
-
-All bolt handlers are [provided a convenience `client` argument](https://tools.slack.dev/bolt-js/concepts/web-api). The bundled version of `@slack/web-api`, the package that powers this convenience `client`, has been upgraded from v6 to v7. More APIs! Better argument type safety! And a whole slew of other changes, too. Many of these changes won't affect JavaScript application builders, but if you are building a bolt app using TypeScript, you may see some compilation issues. Head over to [the `@slack/web-api` v6 -> v7 migration guide](https://github.com/slackapi/node-slack-sdk/wiki/Migration-Guide-for-web%E2%80%90api-v7) to get the details on what changed and how to migrate to v7.
 
 ### `KnownKeys` removed
 
