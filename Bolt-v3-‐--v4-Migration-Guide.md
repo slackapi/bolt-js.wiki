@@ -13,7 +13,7 @@ At this time, bolt-js 4.0 is still in release candidacy:
 - Support for node v14 and v16 have been officially dropped, as these node versions have been EOL'ed.
 - [`*MiddlewareArgs` interfaces, modeling middleware arguments for different _kinds_ of Slack event payloads processed by bolt apps, have been improved](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#middleware-argument-types).
 - [The Web API client, `@slack/web-api`, has been upgraded from v6 to v7](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#slackweb-api-v7-upgrade).
-- The Socket Mode handler package, `@slack/socket-mode`, has been upgrades from v1 to v2.
+- [The Socket Mode handler package, `@slack/socket-mode`, has been upgrades from v1 to v2](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#slacksocket-mode-v2-upgrade).
 - For those using the `ExpressReceiver`, [`express` has been upgraded from v4 to v5](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#express-v5-upgrade).
 - [The type `KnownKeys` has been removed](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#knownkeys-removed).
 - [The `SocketModeFunctions` class with a single static method instead now directly exports the single `defaultProcessEventErrorHandler` method from it](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#socketmodefunctions-class-disassembled).
