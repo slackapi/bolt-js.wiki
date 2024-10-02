@@ -11,6 +11,7 @@ At this time, bolt-js 4.0 is still in release candidacy:
 ## Overview
 
 - ⬆️ Support for node v14 and v16 have been officially dropped, as these node versions have been EOL'ed.
+- 🚳 A variety of types, methods and constants related to Steps from Apps have been deprecated. These have been gently deposited into their final resting place 🥀. If you are still using these, you should now get a warning in your IDE about that, and expect them to be removed in v5 of bolt-js.
 - 🚥 [`*MiddlewareArgs` interfaces, modeling middleware arguments for different _kinds_ of Slack event payloads processed by bolt apps, have been improved](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#middleware-argument-types).
 - 🌐 [The Web API client, `@slack/web-api`, has been upgraded from v6 to v7](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#slackweb-api-v7-upgrade).
 - 🔌 [The Socket Mode handler package, `@slack/socket-mode`, has been upgraded from v1 to v2](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#slacksocket-mode-v2-upgrade).
@@ -69,6 +70,8 @@ import { App, type types } from '@slack/bolt';
 
 ### `SocketModeFunctions` class disassembled
 
+If you previously imported the `SocketModeFunctions` class, you likely only did so to get a reference to the single static method available on this class: [`defaultProcessEventErrorHandler`](https://github.com/slackapi/bolt-js/blob/cd662ed540aa40b5cf20b4d5c21b0008db8ed427/src/receivers/SocketModeFunctions.ts#L13). Instead, you can now directly import the named `defaultProcessEventErrorHandler` export instead.
+
 ### Built-in middleware changes
 
 ### `AwsEvent` interface changes
@@ -77,3 +80,4 @@ import { App, type types } from '@slack/bolt';
 
 - The deprecated type `KnownKeys` was removed. Admittedly, it wasn't very useful: `export type KnownKeys<_T> = never;`
 
+### Steps from Apps constructs deprecated
