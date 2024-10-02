@@ -8,10 +8,13 @@ At this time, bolt-js 4.0 is still in release candidacy:
 
 # 🚨 `@slack/bolt` v4 breaking changes
 
-## Overview
+## FYI
 
 - ⬆️ Support for node v14 and v16 have been officially dropped, as these node versions have been EOL'ed.
 - 🚳 A variety of types, methods and constants related to Steps from Apps have been deprecated. These have been gently deposited into their final resting place 🥀. If you are still using these, you should now get a warning in your IDE about that, and expect them to be removed in v5 of bolt-js.
+
+## Overview
+
 - 🚥 [`*MiddlewareArgs` interfaces, modeling middleware arguments for different _kinds_ of Slack event payloads processed by bolt apps, have been improved](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#middleware-argument-types).
 - 🌐 [The Web API client, `@slack/web-api`, has been upgraded from v6 to v7](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#slackweb-api-v7-upgrade).
 - 🔌 [The Socket Mode handler package, `@slack/socket-mode`, has been upgraded from v1 to v2](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#slacksocket-mode-v2-upgrade).
@@ -74,10 +77,32 @@ If you previously imported the `SocketModeFunctions` class, you likely only did 
 
 ### Built-in middleware changes
 
+Two [built-in middlewares](https://tools.slack.dev/bolt-js/reference#built-in-listener-middleware-functions), `ignoreSelf` and `directMention`, previously needed to be invoked as a function in order to _return_ a middleware. These two built-in middlewares were not parameterized in the sense that they should just be used directly; as a result, you no longer should invoke them and instead pass them directly.
+
+As an example, previously you may have leveraged `directMention` like this:
+
+```typescript
+app.message(directMention(), async (args) => {
+  // my handler here
+});
+```
+
+Instead, you should now use it like so:
+
+```typescript
+app.message(directMention, async (args) => {
+  // my handler here
+});
+```
+
 ### `AwsEvent` interface changes
+
+For users of the `AwsLambdaReceiver` and TypeScript, [we modeled, rather simplistically, the AWS event payloads](https://github.com/slackapi/bolt-js/blob/cd662ed540aa40b5cf20b4d5c21b0008db8ed427/src/receivers/AwsLambdaReceiver.ts#L11-L24): liberal use of `any` and in certain cases, incorrect property types altogether. We've now improved these to be more accurate and to take into account the two versions of API Gateway payloads that AWS supports (v1 and v2). Details for these changes are available in [#2277](https://github.com/slackapi/bolt-js/pull/2277).
+
+As for userland changes that may be required, this depends on your use of the `AwsEvent` interface. The major change here is that it is a union type of V1 and V2 payload structures. Check out the source code and changes in [#2277](https://github.com/slackapi/bolt-js/pull/2277) for details on what each payload version structure looks like and how to adapt your application code to account for these differences.
 
 ### Removed deprecations
 
 - The deprecated type `KnownKeys` was removed. Admittedly, it wasn't very useful: `export type KnownKeys<_T> = never;`
-
-### Steps from Apps constructs deprecated
+- The deprecated types `VerifyOptions` and `OptionsRequest` were removed.
+- The deprecated methods `extractRetryNum`, `extractRetryReason`, `defaultRenderHtmlForInstallPath, `renderHtmlForInstallPath` and `verify` were removed.
