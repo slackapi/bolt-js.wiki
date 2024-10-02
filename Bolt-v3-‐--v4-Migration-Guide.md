@@ -6,7 +6,7 @@ At this time, bolt-js 4.0 is still in release candidacy:
 
     npm install @slack/bolt@4.0.0rc
 
-# `@slack/bolt` v4 changes
+# 🚨 `@slack/bolt` v4 breaking changes
 
 ## Overview
 
@@ -16,7 +16,6 @@ At this time, bolt-js 4.0 is still in release candidacy:
 - 🔌 [The Socket Mode handler package, `@slack/socket-mode`, has been upgraded from v1 to v2](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#slacksocket-mode-v2-upgrade).
 - 🚅 For those using the `ExpressReceiver`, [`express` has been upgraded from v4 to v5](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#express-v5-upgrade).
 - 🍽️ [The `@slack/types` package is now longer exported without a namespace; it is now exported under the named `types` export](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#slacktypes-exported-as-a-named-types-export).
-- 🔪 [The type `KnownKeys` has been removed](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#knownkeys-removed).
 - 🧘 [The `SocketModeFunctions` class with a single static method instead now directly exports the single `defaultProcessEventErrorHandler` method from it](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#socketmodefunctions-class-disassembled).
 - 🏭 [Some of the built-in middleware functions like `ignoreSelf` and `directMention` have had their APIs changed to create a consistent middleware style](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#built-in-middleware-changes).
 - 🌩️ [The `AwsEvent` interface has changed](https://github.com/slackapi/bolt-js/wiki/Bolt-v3-%E2%80%90--v4-Migration-Guide#awsevent-interface-changes).
@@ -68,8 +67,6 @@ import { App, type types } from '@slack/bolt';
 // Now you can get references to e.g. `types.BotMessageEvent`
 ```
 
-### `KnownKeys` removed
-
 ### `SocketModeFunctions` class disassembled
 
 ### Built-in middleware changes
@@ -77,3 +74,6 @@ import { App, type types } from '@slack/bolt';
 ### `AwsEvent` interface changes
 
 ### Removed deprecations
+
+- The deprecated type `KnownKeys` was removed. Admittedly, it wasn't very useful: `export type KnownKeys<_T> = never;`
+
