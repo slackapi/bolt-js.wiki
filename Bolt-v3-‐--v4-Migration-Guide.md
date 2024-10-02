@@ -55,6 +55,17 @@ While the breaking changes from this upgrade should be shielded from bolt-js use
 
 For those building bolt-js apps using the `ExpressReceiver`, the packaged `express` version has been upgraded to v5. Best to check [the list of breaking changes in `express` v5](https://github.com/expressjs/express/blob/5.x/History.md#500--2024-09-10) and keep tabs on [express#5944](https://github.com/expressjs/express/issues/5944), which tracks the creation of an `express` v4 -> v5 migration guide.
 
+### `@slack/types` exported as a named `types` export
+
+We are slowly moving more core Slack domain object types and interfaces into [the utility package `@slack/types`](https://www.npmjs.com/package/@slack/types). For example, recently we shuffled [Slack Events API payloads](https://api.slack.com/events) from bolt-js over to `@slack/types`. Similar moves will continue as we improve bolt-js. Ideally, we'd like for everyone - ourselves as Slack employees but of course you as well, dear developer - to leverage these types when modeling Slack domain objects.
+
+Anyways, previously we simply `export * from '@slack/types';` in bolt-js. We've tweaked this somewhat, it is now: `export * as types from '@slack/types';`. So if you are using `@slack/types` when packaged within bolt-js, please update your references to something like:
+
+```typescript
+import { App, type types } from '@slack/bolt';
+
+// Now you can get references to e.g. `types.BotMessageEvent`
+```
 
 ### `KnownKeys` removed
 
