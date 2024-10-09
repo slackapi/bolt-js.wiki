@@ -4,7 +4,7 @@ This migration guide helps you transition an application written using the v3.x 
 
 At this time, bolt-js 4.0 is still in release candidacy:
 
-    npm install @slack/bolt@4.0.0-rc.3
+    npm install @slack/bolt@4.0.0-rc.4
 
 # 🚨 `@slack/bolt` v4 breaking changes
 
